@@ -23,13 +23,13 @@ class MainWindow(Adw.ApplicationWindow):
         context.toast = self.show_toast
 
         self.stack = Adw.ViewStack()
-        self.stack.add_titled_with_icon(ButtonsPage(context), "buttons", "Buttons", "input-mouse-symbolic")
-        self.stack.add_titled_with_icon(PerformancePage(context), "performance", "DPI / Sensor", "speedometer-symbolic")
+        self.stack.add_titled_with_icon(ButtonsPage(context), "buttons", context.t("App_TabButtons", "Buttons"), "input-mouse-symbolic")
+        self.stack.add_titled_with_icon(PerformancePage(context), "performance", context.t("App_TabPerformance", "DPI / Sensor"), "speedometer-symbolic")
         self.stack.add_titled_with_icon(MacrosPage(context), "macros", context.t("Macro", "Macro"), "media-record-symbolic")
         self.lighting = LightingPage(context)
-        self.lighting_page = self.stack.add_titled_with_icon(self.lighting, "lighting", "Lighting", "weather-clear-symbolic")
+        self.lighting_page = self.stack.add_titled_with_icon(self.lighting, "lighting", context.t("App_TabLighting", "Lighting"), "weather-clear-symbolic")
         self.settings = SettingsPage(context, on_language_changed)
-        self.stack.add_titled_with_icon(self.settings, "settings", "Settings", "emblem-system-symbolic")
+        self.stack.add_titled_with_icon(self.settings, "settings", context.t("App_TabSettings", "Settings"), "emblem-system-symbolic")
 
         header = Adw.HeaderBar(title_widget=Adw.ViewSwitcher(stack=self.stack, policy=Adw.ViewSwitcherPolicy.WIDE))
         self.battery = Gtk.Label(css_classes=["dim-label"])
@@ -41,7 +41,7 @@ class MainWindow(Adw.ApplicationWindow):
         self.device_label = Gtk.Label(css_classes=["heading"])
         header.pack_start(self.device_label)
 
-        self.banner = Adw.Banner(button_label="Retry")
+        self.banner = Adw.Banner(button_label=context.t("Retry", "Retry"))
         self.banner.connect("button-clicked", lambda _banner: context.controller and context.controller.refresh())
         content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         content.append(self.banner)
@@ -70,7 +70,7 @@ class MainWindow(Adw.ApplicationWindow):
         }
         self.banner.set_title(banner_texts.get(status.link, ""))
         self.banner.set_revealed(status.link != LinkState.READY)
-        self.banner.set_button_label("Retry" if status.link == LinkState.OFFLINE else None)
+        self.banner.set_button_label(context.t("Retry", "Retry") if status.link == LinkState.OFFLINE else None)
         if status.battery_level is None or status.link == LinkState.NO_RECEIVER:
             self.battery.set_label("")
             self.battery_icon.set_visible(False)

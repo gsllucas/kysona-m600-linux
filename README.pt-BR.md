@@ -22,8 +22,20 @@ de firmware, então não há o que gravar): remapear os 6 botões (cliques, DPI,
 teclas, fire key, DPI lock, macros), debounce, 1–8 estágios de DPI de 50 a 32000 com cor, polling rate,
 sensor (LOD, LP/HP, motion sync, angle snapping, ripple, peak performance), LED de DPI, editor de macros
 com gravação e ciclos, perfis 1–4, long distance, pareamento, restaurar padrão, bateria e versões de
-firmware, idiomas English/한국어/简体中文, início com a sessão e exportar/importar configuração (JSON próprio,
+firmware, idiomas English/한국어/简体中文 e Português (Brasil), início com a sessão e exportar/importar configuração (JSON próprio,
 não lê o arquivo criptografado do Windows). A calibração de superfície é apenas visual, como no original.
+
+## Idiomas
+
+O idioma da interface segue o locale do sistema na primeira execução (`pt_BR` abre em português, `ko` em
+coreano, `zh` em chinês e o resto em inglês) e pode ser trocado em Configurações → Idioma; a escolha fica salva.
+
+Os idiomas são arquivos XML em `kysona/resources/Language/` (`<número>-<nome>.xml`; o nome aparece no
+seletor). Os textos do fabricante ficam nas seções `Control`, `Dialog`, `ComboBox`, `KeyFunction`… e os
+textos que só existem neste port (nomes das abas, estado da conexão, mensagens de erro) ficam na seção `App`.
+Chaves ausentes caem para o inglês, então os arquivos em coreano e chinês funcionam sem a seção `App`. Para
+adicionar um idioma, copie o `0-English.xml`, traduza os textos (mantendo os atributos `value`/`type`) e rode
+os testes.
 
 ## Requisitos
 

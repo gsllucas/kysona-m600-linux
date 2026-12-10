@@ -29,6 +29,7 @@ protocol as the vendor's `HIDUsb.dll`. No kernel driver is needed.
 | Profiles 1–4, long-distance mode, pairing, factory reset | ✅ |
 | Battery, online status, mouse and receiver firmware versions | ✅ |
 | English / 한국어 / 简体中文 (original language files) | ✅ |
+| Português (Brasil) | ✅ new in this port, complete (all vendor texts plus the port's own) |
 | Start with the session | ✅ systemd user service (no tray icon) |
 | Export/import configuration | ✅ own JSON format (does not read the encrypted Windows file) |
 | Light bar tab | ✅ hidden on the M600, like the original (`DisplayLight=0`) |
@@ -71,6 +72,17 @@ kysona-m600 --disable-autostart
 The mouse falls asleep quickly. While it is asleep the app shows "Device Offline, Please move mouse" and
 reloads on its own when the mouse wakes up.
 
+## Languages
+
+The interface language follows the system locale on first run (`pt_BR` opens in Portuguese, `ko` in Korean,
+`zh` in Chinese, anything else in English) and can be changed in Settings → Language; the choice is saved.
+
+Language files are XML files in `kysona/resources/Language/` (`<number>-<name>.xml`; the name is shown in the
+selector). The vendor's texts live in the `Control`, `Dialog`, `ComboBox`, `KeyFunction`… sections, and the
+texts that only exist in this port (tab names, connection state, error messages) live in the `App` section.
+Missing keys fall back to English, so the Korean and Chinese files work without the `App` section. To add a
+language, copy `0-English.xml`, translate the texts (keep all `value`/`type` attributes), and run the tests.
+
 ## How it works
 
 ```
@@ -82,7 +94,7 @@ kysona/
   bindings.py     button function assignment rules
   keycodes.py     HID / evdev tables
   devices.py      catalog read from the original Config.ini and driver_sensor.h
-  i18n.py         original language files
+  i18n.py         language files (EN/KO/ZH from the vendor, PT-BR added) and locale selection
   storage.py      preferences, macro library, import/export, systemd service
   controller.py   device lifecycle (I/O thread)
   ui/             GTK4/libadwaita pages

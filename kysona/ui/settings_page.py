@@ -10,13 +10,20 @@ from pathlib import Path
 from gi.repository import Adw, Gio, GLib, Gtk
 
 from .. import storage
+from ..controller import LinkState
 from ..devices import REPORT_RATE_VALUES, receiver_type_name, report_rate_options
 from ..i18n import available_languages, load_language
 from ..protocol import PairState
 from .context import AppContext
-from .widgets import SignalGuard, combo_row, confirm, inform, switch_row
+from .widgets import SignalGuard, cancel_label, combo_row, confirm, inform, switch_row
 
 CALIBRATION_DURATION_MS = 3000
+LINK_STATE_KEYS = {
+    LinkState.READY: "App_LinkReady",
+    LinkState.LOADING: "App_LinkLoading",
+    LinkState.OFFLINE: "App_LinkOffline",
+    LinkState.NO_RECEIVER: "App_LinkNoReceiver",
+}
 
 
 class SettingsPage(Gtk.ScrolledWindow):
@@ -44,9 +51,9 @@ class SettingsPage(Gtk.ScrolledWindow):
     def _build_info_group(self) -> Adw.PreferencesGroup:
         t = self.context.t
         self.info_group = Adw.PreferencesGroup(title=t("DeviceInfo", "Device Information"))
-        self.device_row = self._info_row("Device")
-        self.connection_row = self._info_row("Connection")
-        self.battery_row = self._info_row("Battery")
+        self.device_row = self._info_row(t("App_InfoDevice", "Device"))
+        self.connection_row = self._info_row(t("App_InfoConnection", "Connection"))
+        self.battery_row = self._info_row(t("App_InfoBattery", "Battery"))
         self.mouse_version_row = self._info_row(t("MouseVersion", "Mouse Firmware ver：").rstrip("：:"))
         self.receiver_version_row = self._info_row(t("DongleVersion", "Receiver Firmware ver：").rstrip("：:"))
         self.driver_version_row = self._info_row(t("DriveVersion", "Drive ver：").rstrip("：:"))
@@ -54,9 +61,10 @@ class SettingsPage(Gtk.ScrolledWindow):
         return self.info_group
 
     def _build_profile_group(self) -> Adw.PreferencesGroup:
+        t = self.context.t
         group = Adw.PreferencesGroup()
         self.profiles = self.context.language.combo("customComboBox_Config")
-        self.profile = combo_row("Profile", [text for _, text in self.profiles], self._change_profile, self.guard)
+        self.profile = combo_row(t("App_Profile", "Profile"), [text for _, text in self.profiles], self._change_profile, self.guard)
         group.add(self.profile)
         return group
 
@@ -71,7 +79,7 @@ class SettingsPage(Gtk.ScrolledWindow):
         calibrate.connect("clicked", lambda _button: self._calibrate())
         self.calibration.add_suffix(calibrate)
         group.add(self.calibration)
-        system = Adw.ActionRow(title="System mouse settings", activatable=True)
+        system = Adw.ActionRow(title=t("App_SystemMouseSettings", "System mouse settings"), activatable=True)
         system.add_suffix(Gtk.Image(icon_name="external-link-symbolic"))
         system.connect("activated", lambda _row: self._open_system_settings())
         group.add(system)
@@ -114,15 +122,15 @@ class SettingsPage(Gtk.ScrolledWindow):
             return
         with self.guard():
             self.autostart.set_active(not enabled)
-        inform(self, "Could not change the systemd user service. Is systemd available in this session?")
+        inform(self, self.context.t("App_AutostartFailed", "Could not change the systemd user service. Is systemd available in this session?"))
 
     def refresh(self) -> None:
         context, status = self.context, self.context.status
         device = context.device
         self.device_row.set_subtitle(f"{device.name} — {status.node.name} ({status.node.path})" if status.node else "—")
         if status.node:
-            mode = "Wired" if status.wired else "2.4 GHz"
-            self.connection_row.set_subtitle(f"{mode} · {receiver_type_name(status.receiver_type)} · {status.link.value}")
+            mode = context.t("App_Wired", "Wired") if status.wired else "2.4 GHz"
+            self.connection_row.set_subtitle(f"{mode} · {receiver_type_name(status.receiver_type)} · {context.t(LINK_STATE_KEYS[status.link], status.link.value)}")
         else:
             self.connection_row.set_subtitle(context.t("ConnectDevice", "Please Connect Your Gaming Device"))
         if status.battery_level is not None:
@@ -132,7 +140,7 @@ class SettingsPage(Gtk.ScrolledWindow):
         self.mouse_version_row.set_subtitle(status.mouse_version or "—")
         self.receiver_version_row.set_subtitle(status.receiver_version or "—")
         self.driver_version_row.set_subtitle(f"{context.catalog.version} (Linux)")
-        self.firmware_row.set_subtitle("The Windows package ships no firmware images (bin folder), so there is nothing to flash.")
+        self.firmware_row.set_subtitle(context.t("App_FirmwareUnavailable", "The Windows package ships no firmware images (bin folder), so there is nothing to flash."))
         ready = context.ready
         with self.guard():
             self.profile.set_sensitive(ready and status.profile_index is not None)
@@ -175,7 +183,7 @@ class SettingsPage(Gtk.ScrolledWindow):
             if shutil.which(command[0]):
                 subprocess.Popen(command, start_new_session=True)
                 return
-        inform(self, "No desktop mouse settings application found.")
+        inform(self, self.context.t("App_NoMouseSettingsApp", "No desktop mouse settings application found."))
 
     def _pair(self) -> None:
         t = self.context.t
@@ -186,7 +194,7 @@ class SettingsPage(Gtk.ScrolledWindow):
             inform(self, t("NoPairDevice", "No receiver is detected"))
             return
         dialog = Adw.AlertDialog(heading=t("PairingTool", "Pairing Tool"), body=t("PairTips", ""))
-        dialog.add_response("cancel", "Cancel")
+        dialog.add_response("cancel", cancel_label())
         dialog.add_response("start", t("StartPair", "Start Pair").split("(")[0])
         dialog.set_response_appearance("start", Adw.ResponseAppearance.SUGGESTED)
         dialog.connect("response", lambda _dialog, response: self.context.controller.start_pairing() if response == "start" else None)
@@ -227,7 +235,7 @@ class SettingsPage(Gtk.ScrolledWindow):
         except GLib.Error:
             return
         except (OSError, TypeError) as error:
-            inform(self, "Could not export the configuration", str(error))
+            inform(self, self.context.t("App_ExportConfigFailed", "Could not export the configuration"), str(error))
 
     def _import_config(self) -> None:
         if not self.context.ready:

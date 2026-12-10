@@ -304,4 +304,29 @@
     <name value="0013">19ms</name>
     <name value="0014">20ms</name>
   </DebounceTime>
+  <App>
+    <App_TabButtons>Buttons</App_TabButtons>
+    <App_TabPerformance>DPI / Sensor</App_TabPerformance>
+    <App_TabLighting>Lighting</App_TabLighting>
+    <App_TabSettings>Settings</App_TabSettings>
+    <App_InfoDevice>Device</App_InfoDevice>
+    <App_InfoConnection>Connection</App_InfoConnection>
+    <App_InfoBattery>Battery</App_InfoBattery>
+    <App_Profile>Profile</App_Profile>
+    <App_SystemMouseSettings>System mouse settings</App_SystemMouseSettings>
+    <App_NoMouseSettingsApp>No desktop mouse settings application found.</App_NoMouseSettingsApp>
+    <App_Wired>Wired</App_Wired>
+    <App_LinkReady>Ready</App_LinkReady>
+    <App_LinkLoading>Loading</App_LinkLoading>
+    <App_LinkOffline>Offline</App_LinkOffline>
+    <App_LinkNoReceiver>No receiver</App_LinkNoReceiver>
+    <App_FirmwareUnavailable>The Windows package ships no firmware images (bin folder), so there is nothing to flash.</App_FirmwareUnavailable>
+    <App_AutostartFailed>Could not change the systemd user service. Is systemd available in this session?</App_AutostartFailed>
+    <App_ExportConfigFailed>Could not export the configuration</App_ExportConfigFailed>
+    <App_ExportMacroFailed>Could not export the macro</App_ExportMacroFailed>
+    <App_MacroNeedsTwoActions>The macro needs at least two actions.</App_MacroNeedsTwoActions>
+    <App_Option>Option</App_Option>
+    <App_Function>Function</App_Function>
+    <App_Clear>Clear</App_Clear>
+  </App>
 </English>
