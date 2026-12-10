@@ -1,0 +1,3 @@
+# Grants the logged-in user access to the Kysona/Compx receiver and mouse hidraw nodes.
+# 3554:F57C/F57E/F512/F5D5 are 2.4 GHz receivers, 3554:F57D is the mouse in wired mode.
+KERNEL=="hidraw*", ATTRS{idVendor}=="3554", ATTRS{idProduct}=="f57c|f57d|f57e|f512|f5d5", TAG+="uaccess"

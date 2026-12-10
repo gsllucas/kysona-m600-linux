@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Kysona M600
+Comment=Configure the Kysona M600 gaming mouse
+Exec=kysona-m600
+Icon=kysona-m600
+Terminal=false
+Categories=Settings;HardwareSettings;
+Keywords=mouse;dpi;macro;kysona;
+StartupWMClass=io.github.kysona_linux.M600
