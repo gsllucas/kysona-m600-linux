@@ -12,6 +12,7 @@ from ..devices import DeviceProfile, DriverCatalog
 from ..flashmap import FlashMap
 from ..i18n import Language
 from ..storage import Preferences, load_macros, store_macros
+from .widgets import set_dialog_labels
 
 APPLY_DELAY_MS = 250
 
@@ -25,6 +26,7 @@ class AppContext:
         self.status = DeviceStatus()
         self.flash: FlashMap | None = None
         self.macros: list[MacroDefinition] = load_macros(preferences)
+        set_dialog_labels(language.text("Cancel", "Cancel").split("(")[0], language.text("OK", "OK").split("(")[0])
         self.toast: Callable[[str], None] = lambda message: None
         self._apply_source: int | None = None
         self._flash_listeners: list[Callable[[], None]] = []

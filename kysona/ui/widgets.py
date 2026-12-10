@@ -8,6 +8,21 @@ from contextlib import contextmanager
 from gi.repository import Adw, Gdk, Gtk
 
 
+_dialog_labels = {"cancel": "Cancel", "ok": "OK"}
+
+
+def set_dialog_labels(cancel: str, ok: str) -> None:
+    _dialog_labels.update(cancel=cancel, ok=ok)
+
+
+def cancel_label() -> str:
+    return _dialog_labels["cancel"]
+
+
+def ok_label() -> str:
+    return _dialog_labels["ok"]
+
+
 class SignalGuard:
     """Suppresses change handlers while a page is being filled from the device state."""
 
@@ -74,10 +89,10 @@ def color_button(on_changed: Callable[[tuple[int, int, int]], None], guard: Sign
     return button
 
 
-def confirm(parent: Gtk.Widget, heading: str, body: str, on_confirmed: Callable[[], None], confirm_label: str = "OK") -> None:
+def confirm(parent: Gtk.Widget, heading: str, body: str, on_confirmed: Callable[[], None], confirm_label: str | None = None) -> None:
     dialog = Adw.AlertDialog(heading=heading, body=body)
-    dialog.add_response("cancel", "Cancel")
-    dialog.add_response("confirm", confirm_label)
+    dialog.add_response("cancel", cancel_label())
+    dialog.add_response("confirm", confirm_label or ok_label())
     dialog.set_response_appearance("confirm", Adw.ResponseAppearance.DESTRUCTIVE)
     dialog.connect("response", lambda _dialog, response: on_confirmed() if response == "confirm" else None)
     dialog.present(parent)
@@ -85,5 +100,5 @@ def confirm(parent: Gtk.Widget, heading: str, body: str, on_confirmed: Callable[
 
 def inform(parent: Gtk.Widget, heading: str, body: str = "") -> None:
     dialog = Adw.AlertDialog(heading=heading, body=body)
-    dialog.add_response("ok", "OK")
+    dialog.add_response("ok", ok_label())
     dialog.present(parent)

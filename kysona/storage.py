@@ -45,7 +45,7 @@ def app_directory() -> Path:
 
 @dataclass
 class Preferences:
-    language_file: str = "0-English.xml"
+    language_file: str = ""
     macros: list[dict] = field(default_factory=list)
 
 
@@ -61,7 +61,7 @@ def load_preferences() -> Preferences:
         return Preferences()
     macros = data.get("macros")
     return Preferences(
-        language_file=str(data.get("language_file", "0-English.xml")),
+        language_file=str(data.get("language_file", "")),
         macros=macros if isinstance(macros, list) else [],
     )
 

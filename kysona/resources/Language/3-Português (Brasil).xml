@@ -1,0 +1,332 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Portuguese>
+  <FontSize>9.5</FontSize>
+  <Control>
+    <label_KeyDebounce>Tempo de debounce</label_KeyDebounce>
+    <label_DPIGrade>Estágios de DPI</label_DPIGrade>
+    <label_DPISetting>Configuração de DPI</label_DPISetting>
+    <label_MotionSync>Motion sync</label_MotionSync>
+    <label_FixLine>Ajuste de ângulo</label_FixLine>
+    <label_Ripple>Controle de ripple</label_Ripple>
+    <label_LOD>LOD</label_LOD>
+    <label_ModeSelect>Modo do sensor</label_ModeSelect>
+    <label_FullPerformance>Desempenho máximo</label_FullPerformance>
+    <label_SensorSetting>Configuração do sensor</label_SensorSetting>
+    <label_Report>Taxa de polling</label_Report>
+    <label_DPIBrightness>Brilho</label_DPIBrightness>
+    <label_DPISpeed>Velocidade</label_DPISpeed>
+    <label_DPIEffect>Efeito de luz do DPI</label_DPIEffect>
+    <label_CycleTimes>Número de repetições</label_CycleTimes>
+    <label_UntilThisKeyPressed>Repetir até pressionar esta tecla novamente</label_UntilThisKeyPressed>
+    <label_UntilKeyPressed>Repetir até pressionar qualquer tecla</label_UntilKeyPressed>
+    <label_UntilKeyReleased>Repetir até soltar a tecla</label_UntilKeyReleased>
+    <label_InsertEvent>Inserir ação</label_InsertEvent>
+    <label_AutoDelay>Inserir atraso automaticamente</label_AutoDelay>
+    <label_DefaultDelay>Atraso padrão</label_DefaultDelay>
+    <label_KeyList>Lista de botões</label_KeyList>
+    <label_MacroList>Lista de macros</label_MacroList>
+    <label_MovingCloseLight>Apagar luzes ao mover</label_MovingCloseLight>
+    <label_PowerSaveTime>Tempo para apagar as luzes sem movimento</label_PowerSaveTime>
+    <label_LEDB>B:</label_LEDB>
+    <label_LEDG>G:</label_LEDG>
+    <label_LEDR>R:</label_LEDR>
+    <label_LEDPreset>Cores predefinidas</label_LEDPreset>
+    <label_LEDPreview>Pré-visualização da cor</label_LEDPreview>
+    <label_LEDColor>Cor da luz</label_LEDColor>
+    <label_LightSpeed>Velocidade</label_LightSpeed>
+    <label_LightBrightness>Brilho</label_LightBrightness>
+    <label_LightMode>Modo de iluminação</label_LightMode>
+    <customRecordMacro1_start>Iniciar gravação</customRecordMacro1_start>
+    <customRecordMacro1_stop>Parar gravação</customRecordMacro1_stop>
+    <customButton_Export>Exportar</customButton_Export>
+    <customButton_Import>Importar</customButton_Import>
+    <customButton_Reset>Restaurar</customButton_Reset>
+    <customButton_Save>Salvar</customButton_Save>
+    <customButton_DeleteButton>Excluir</customButton_DeleteButton>
+    <customButton_ModifyButton>Modificar</customButton_ModifyButton>
+    <customButton_DeleteMacro>Excluir</customButton_DeleteMacro>
+    <customButton_NewMacro>Novo macro</customButton_NewMacro>
+  </Control>
+  <ComboBox>
+    <ComboBoxName>customComboBox_Config</ComboBoxName>
+    <Item value="0000">Perfil 1</Item>
+    <Item value="0001">Perfil 2</Item>
+    <Item value="0002">Perfil 3</Item>
+    <Item value="0003">Perfil 4</Item>
+    <ComboBoxName>customComboBox_LOD</ComboBoxName>
+    <Item value="0001">1mm</Item>
+    <Item value="0002">2mm</Item>
+    <ComboBoxName>customComboBox_ModeSelect</ComboBoxName>
+    <Item value="0000">LP</Item>
+    <Item value="0001">HP</Item>
+    <Item value="0010">Com fio</Item>
+    <ComboBoxName>customComboBox_FullPerformance</ComboBoxName>
+    <Item value="0003">30 s</Item>
+    <Item value="0006">1 min</Item>
+    <Item value="0012">2 min</Item>
+    <Item value="0030">5 min</Item>
+    <Item value="0060">10 min</Item>
+    <Item value="0090">15 min</Item>
+    <ComboBoxName>customComboBox_DPIEffect</ComboBoxName>
+    <Item value="0000">Desligado</Item>
+    <Item value="0001">Luz fixa</Item>
+    <Item value="0002">Piscando</Item>
+    <ComboBoxName>customComboBox_InsertEvent</ComboBoxName>
+    <Item value="0x400000">Pressionar tecla</Item>
+    <Item value="0x800000">Soltar tecla</Item>
+    <Item value="0xFF0000">Atraso</Item>
+    <Item value="0x040100">Botão esquerdo</Item>
+    <Item value="0x040200">Botão direito</Item>
+    <Item value="0x040400">Botão do meio</Item>
+    <Item value="0x041000">Botão avançar</Item>
+    <Item value="0x040800">Botão voltar</Item>
+    <ComboBoxName>customComboBox_PowerSaveTime</ComboBoxName>
+    <Item value="0001">10 s</Item>
+    <Item value="0003">30 s</Item>
+    <Item value="0006">1 min</Item>
+    <Item value="0030">5 min</Item>
+    <Item value="0060">10 min</Item>
+    <Item value="0090">15 min</Item>
+    <Item value="0120">20 min</Item>
+    <Item value="0150">25 min</Item>
+    <Item value="0180">30 min</Item>
+    <Item value="0210">35 min</Item>
+    <Item value="0240">40 min</Item>
+    <ComboBoxName>customComboBox_LEDMode</ComboBoxName>
+    <Item value="0000">Desligado</Item>
+    <Item value="0001">Arco-íris em movimento</Item>
+    <Item value="0002">Cor única</Item>
+    <Item value="0003">Arco-íris fixo</Item>
+    <Item value="0004">Neon</Item>
+    <Item value="0005">Arco-íris piscando</Item>
+    <Item value="0006">Colorido fixo</Item>
+  </ComboBox>
+  <ToolStripMenuItem>
+    <ToolStripMenuItem_OpenMenu>Abrir menu</ToolStripMenuItem_OpenMenu>
+    <ToolStripMenuItem_Exit>Sair</ToolStripMenuItem_Exit>
+    <ToolStripMenuItem_Modify>Modificar</ToolStripMenuItem_Modify>
+    <ToolStripMenuItem_DeleteKeys>Excluir</ToolStripMenuItem_DeleteKeys>
+    <ToolStripMenuItem_ExportMacro>Exportar</ToolStripMenuItem_ExportMacro>
+    <ToolStripMenuItem_Rename>Renomear</ToolStripMenuItem_Rename>
+    <ToolStripMenuItem_DeleteMacro>Excluir</ToolStripMenuItem_DeleteMacro>
+    <ToolStripMenuItem_NewMacro>Criar novo macro</ToolStripMenuItem_NewMacro>
+    <ToolStripMenuItem_ImportMacro>Importar</ToolStripMenuItem_ImportMacro>
+  </ToolStripMenuItem>
+  <Setting>
+    <DriveVersion>Versão do software:</DriveVersion>
+    <DongleVersion>Firmware do receptor:</DongleVersion>
+    <MouseVersion>Firmware do mouse:</MouseVersion>
+     </Setting>
+  <Dialog>
+    <Macro>Macro</Macro>
+    <NoResources>Arquivos de recursos não encontrados</NoResources>
+    <ErrorDriveConfig>Configuração do driver com erro ou inexistente</ErrorDriveConfig>
+    <ProgramRuning>O programa já está em execução</ProgramRuning>
+    <DeviceConnecting>Aguarde, atualização em andamento</DeviceConnecting>
+    <ConnectTimeout>Tempo esgotado, mova o mouse</ConnectTimeout>
+    <NoDevice>Nenhum dispositivo operável detectado</NoDevice>
+    <MaxComboKey>Uma combinação de teclas pode ter no máximo três teclas</MaxComboKey>
+    <ErrorMacroFile>O arquivo importado é inválido</ErrorMacroFile>
+    <CreateMacro>Crie um macro primeiro</CreateMacro>
+    <SameMacro>Já existe um macro com este nome</SameMacro>
+    <EditMacroName>Digite o nome do macro</EditMacroName>
+    <SelectMacro>Selecione um macro</SelectMacro>
+    <StopMacro>Pare a gravação do macro primeiro</StopMacro>
+    <InsertKey>Pressione uma tecla</InsertKey>
+    <Delete>Tem certeza de que deseja excluir?</Delete>
+    <MaxMacroKey>O macro atingiu o limite máximo de ações</MaxMacroKey>
+    <InsertDelay>Digite o tempo de atraso (ms)</InsertDelay>
+    <FireKeyTimes>Repetições (0-3)</FireKeyTimes>
+    <FireKeyInterval>Intervalo (10-255)</FireKeyInterval>
+    <InputComboKey>Pressione as teclas da combinação</InputComboKey>
+    <FireKeyTips>Com repetições em 0, repete enquanto o botão estiver pressionado e para ao soltá-lo.</FireKeyTips>
+    <ReserveLeftKey>É preciso manter um botão esquerdo</ReserveLeftKey>
+    <DebounceTips>Aviso: reduzir o tempo pode causar clique duplo. Se isso ocorrer, aumente o tempo até que o clique duplo desapareça.</DebounceTips>
+    <ConfigSelect>Troca de perfil não suportada</ConfigSelect>
+    <ResetConfig>Tem certeza de que deseja restaurar a configuração?</ResetConfig>
+    <ImportConfig>Aguarde, importando configuração</ImportConfig>
+    <ErrorConfig>Erro ao importar a configuração</ErrorConfig>
+    <ErrorDevice>A configuração importada não corresponde ao dispositivo</ErrorDevice>
+    <MultiOnline>Se houver vários dispositivos iguais, mantenha apenas o que deseja operar</MultiOnline>
+    <EnterPair>Deseja parear novamente?</EnterPair>
+    <Offline>Dispositivo offline, mova o mouse</Offline>
+    <NewDeviceOnline>Novo dispositivo online</NewDeviceOnline>
+    <LeftShift>Shift esquerdo</LeftShift>
+    <RightShift>Shift direito</RightShift>
+    <MoveUp>Mover para cima</MoveUp>
+    <MoveDown>Mover para baixo</MoveDown>
+    <OK>OK(Enter)</OK>
+    <Cancel>Cancelar(Esc)</Cancel>
+    <SelectDeviceFirst>Selecione um dispositivo</SelectDeviceFirst>
+    <SelectDevice>Selecione um dispositivo</SelectDevice>
+    <StartPair>Iniciar pareamento(Espaço)</StartPair>
+    <PairTips>Pressione juntos os botões esquerdo, direito e do meio do mouse até a luz amarela piscar, indicando o início do pareamento. Em seguida pressione a barra de espaço ou clique em “Iniciar pareamento” para colocar o driver em modo de pareamento.</PairTips>
+    <MultiPairDevice>Mais de um receptor detectado. Mantenha apenas o receptor que deseja parear</MultiPairDevice>
+    <NoPairDevice>Nenhum receptor detectado. Confirme se o receptor está conectado</NoPairDevice>
+    <CantPair>É preciso estar no modo sem fio para parear</CantPair>
+    <OnlyWired>O mouse só pode ser atualizado no modo com fio</OnlyWired>
+    <DevicePairing>Pareando</DevicePairing>
+    <PairSuccess>Pareado com sucesso</PairSuccess>
+    <PairFail>Falha no pareamento</PairFail>
+    <PairRetry>Tentar novamente</PairRetry>
+    <PairingTool>Ferramenta de pareamento</PairingTool>
+    <CheckUpdate>Atualização de firmware</CheckUpdate>
+    <CheckingUpdate>Verificando</CheckingUpdate>
+    <LatestVersion>atualizado</LatestVersion>
+    <Updating>Atualizando</Updating>
+    <UpdateSuccess>Atualização concluída</UpdateSuccess>
+    <UpdateFail>Falha na atualização</UpdateFail>
+    <UpdatingDontMove>Dispositivo em atualização, não desconecte</UpdatingDontMove>
+    <ConnectDevice>Conecte o seu mouse gamer</ConnectDevice>
+    <RepairDevice>Atualize primeiro o dispositivo que falhou</RepairDevice>
+    <AdvancedSetting>Configurações avançadas</AdvancedSetting>
+    <PowerBetterMode>Longa distância</PowerBetterMode>
+    <CantSet>É preciso estar no modo sem fio para alterar</CantSet>
+    <PowerModeSelectTips>No modo de longa distância o alcance é maior e a resistência a interferências é melhor, mas a corrente de trabalho aumenta e a autonomia da bateria diminui.</PowerModeSelectTips>
+    <MousepadSurfaceCal>Calibração da superfície do mousepad</MousepadSurfaceCal>
+    <ManualCal>Manual</ManualCal>
+    <NonsupCal>Este sensor não suporta calibração manual</NonsupCal>
+    <MousepadSurfaceCalTips>Encontra os melhores parâmetros para o seu mouse e mousepad, com maior precisão de rastreamento.</MousepadSurfaceCalTips>
+    <WinSystemMouse>Propriedades do mouse do sistema</WinSystemMouse>
+    <StartCal>Clique em “Iniciar” e mova o mouse na direção da seta.</StartCal>
+    <BeingCal>Calibrando! Continue movendo o mouse até terminar</BeingCal>
+    <CalPass>Calibração concluída</CalPass>
+    <CalFail>Falha na calibração</CalFail>
+    <Start>Iniciar</Start>
+    <Back>Voltar</Back>
+    <Retry>Tentar novamente</Retry>
+    <DongleLED>Defina a informação exibida pelo LED do receptor:</DongleLED>
+    <ConnectionState>Estado da conexão e taxa de polling (com o mouse conectado): vermelho (125 Hz), azul (250 Hz), amarelo (500 Hz), laranja (1000 Hz), roxo (2000 Hz), verde (4000 Hz).</ConnectionState>
+    <BatteryState>Estado da bateria (conforme a carga atual do mouse): verde (100%), amarelo (66%), laranja (33%) e vermelho (0%).</BatteryState>
+    <OnlyBattery>Somente aviso de bateria (luz sempre apagada; o vermelho pisca apenas com bateria baixa).</OnlyBattery>
+    <Language>Idioma</Language>
+    <DeviceInfo>Informações do dispositivo</DeviceInfo>
+    <Other>Outros</Other>
+    <Pair>Parear(Espaço)</Pair>
+    <RunOnBoot>Iniciar com o sistema</RunOnBoot>
+    <OfflineTips1>Se o mouse estiver offline, mova-o primeiro</OfflineTips1>
+    <OfflineTips2>Se não estiver pareado, clique no desenho para entrar no pareamento</OfflineTips2>
+    <OfflineTips3>Se não estiver pareado, pressione a barra de espaço para entrar no pareamento</OfflineTips3>
+    <DefaultDelayMin>O atraso padrão não pode ser menor que 10</DefaultDelayMin>
+    <DevNewVerTips>Atualize o mouse e o receptor para o firmware mais recente ao mesmo tempo. Depois que todas as atualizações terminarem, faça o pareamento antes de usar!</DevNewVerTips>
+    <DongleIsNewTips>Novo firmware do mouse encontrado. Atualize com o cabo!</DongleIsNewTips>
+    <MouseIsNewTips>Novo firmware do receptor encontrado. Atualizar agora?</MouseIsNewTips>
+    <FirmwareNewTips>Novo firmware encontrado. Atualize!</FirmwareNewTips>
+    <DontShowAgain>Não mostrar novamente</DontShowAgain>
+    <EnterUse>Clique no desenho para começar a usar</EnterUse>
+    <ReturnHomePage>Voltar à página inicial</ReturnHomePage>
+    <MotionSyncDes>motion sync</MotionSyncDes>
+    <FixLineDes>ajuste de ângulo</FixLineDes>
+    <RippleDes>controle de ripple</RippleDes>
+    <LODDes>Opções de detecção de elevação</LODDes>
+    <ModeSelectDes>LP: modo de baixo consumo; HP: modo de alto desempenho; Corded: modo gamer com fio</ModeSelectDes>
+    <FullPerformanceDes>O LED do sensor fica em destaque e o sensor opera no desempenho máximo</FullPerformanceDes>
+  </Dialog>
+  <KeyFunction>
+    <name type="01" value="0001" pull="00">Botão esquerdo</name>
+    <name type="01" value="0002" pull="00">Botão direito</name>
+    <name type="01" value="0004" pull="00">Botão do meio</name>
+    <name type="01" value="0008" pull="00">Voltar</name>
+    <name type="01" value="0010" pull="00">Avançar</name>
+    <name type="07" value="0000" pull="00">Alternar taxa de polling</name>
+    <name type="04" value="0000" pull="00">Fire key (disparo)</name>
+    <name type="05" value="0000" pull="00">Combinação de teclas</name>
+    <name type="00" value="0000" pull="00">Desativado</name>
+    <name type="0B" value="0000" pull="01">Rolar para cima/baixo</name>
+    <name type="03" value="0000" pull="01">Rolar para esquerda/direita</name>
+    <name type="02" value="0000" pull="01">Alternar DPI</name>
+    <name type="05" value="0000" pull="01">Tecla de mídia</name>
+    <name type="0A" value="0000" pull="01">Travar DPI</name>
+    <name type="06" value="0000" pull="01">Macro</name>
+  </KeyFunction>
+  <SubKeyFunction>
+    <name type="02" value="0001">DPI em ciclo</name>
+    <name type="02" value="0002">DPI+</name>
+    <name type="02" value="0003">DPI-</name>
+    <name type="03" value="0001">Rolar para a esquerda</name>
+    <name type="03" value="0002">Rolar para a direita</name>
+    <name type="0B" value="0001">Rolar para cima</name>
+    <name type="0B" value="0002">Rolar para baixo</name>
+    <name type="05" value="0183">Reprodutor de mídia</name>
+    <name type="05" value="00CD">Reproduzir/Pausar</name>
+    <name type="05" value="00B5">Próxima</name>
+    <name type="05" value="00B6">Anterior</name>
+    <name type="05" value="00B7">Parar</name>
+    <name type="05" value="00E2">Mudo</name>
+    <name type="05" value="00E9">Aumentar volume</name>
+    <name type="05" value="00EA">Diminuir volume</name>
+    <name type="05" value="018A">E-mail</name>
+    <name type="05" value="0192">Calculadora</name>
+    <name type="05" value="0194">Meu computador</name>
+    <name type="05" value="0223">Página inicial</name>
+    <name type="05" value="0221">Pesquisar</name>
+    <name type="05" value="0225">Avançar (web)</name>
+    <name type="05" value="0224">Voltar (web)</name>
+    <name type="05" value="0226">Parar</name>
+    <name type="05" value="0227">Atualizar</name>
+    <name type="05" value="022A">Favoritos</name>
+    <name type="08" value="0000">Todas as luzes ligar/desligar</name>
+    <name type="08" value="0003">Faixa de luz ligar/desligar</name>
+    <name type="08" value="0004">Alternar efeitos de luz em ciclo</name>
+    <name type="0A" value="0001">100</name>
+    <name type="0A" value="0003">200</name>
+    <name type="0A" value="0005">300</name>
+    <name type="0A" value="0007">400</name>
+    <name type="0A" value="0009">500</name>
+    <name type="0A" value="000B">600</name>
+    <name type="0A" value="000D">700</name>
+    <name type="0A" value="000F">800</name>
+    <name type="0A" value="0011">900</name>
+    <name type="0A" value="0013">1000</name>
+    <name type="0A" value="0015">1100</name>
+    <name type="0A" value="0017">1200</name>
+  </SubKeyFunction>
+  <DebounceTime>
+    <name value="0000">0ms</name>
+    <name value="0001">1ms</name>
+    <name value="0002">2ms</name>
+    <name value="0003">3ms</name>
+    <name value="0004">4ms</name>
+    <name value="0005">5ms</name>
+    <name value="0006">6ms</name>
+    <name value="0007">7ms</name>
+    <name value="0008">8ms</name>
+    <name value="0009">9ms</name>
+    <name value="000A">10ms</name>
+    <name value="000B">11ms</name>
+    <name value="000C">12ms</name>
+    <name value="000D">13ms</name>
+    <name value="000E">14ms</name>
+    <name value="000F">15ms</name>
+    <name value="0010">16ms</name>
+    <name value="0011">17ms</name>
+    <name value="0012">18ms</name>
+    <name value="0013">19ms</name>
+    <name value="0014">20ms</name>
+  </DebounceTime>
+  <App>
+    <App_TabButtons>Botões</App_TabButtons>
+    <App_TabPerformance>DPI / Sensor</App_TabPerformance>
+    <App_TabLighting>Iluminação</App_TabLighting>
+    <App_TabSettings>Configurações</App_TabSettings>
+    <App_InfoDevice>Dispositivo</App_InfoDevice>
+    <App_InfoConnection>Conexão</App_InfoConnection>
+    <App_InfoBattery>Bateria</App_InfoBattery>
+    <App_Profile>Perfil</App_Profile>
+    <App_SystemMouseSettings>Configurações de mouse do sistema</App_SystemMouseSettings>
+    <App_NoMouseSettingsApp>Nenhum aplicativo de configurações de mouse do desktop foi encontrado.</App_NoMouseSettingsApp>
+    <App_Wired>Com fio</App_Wired>
+    <App_LinkReady>Pronto</App_LinkReady>
+    <App_LinkLoading>Carregando</App_LinkLoading>
+    <App_LinkOffline>Offline</App_LinkOffline>
+    <App_LinkNoReceiver>Sem receptor</App_LinkNoReceiver>
+    <App_FirmwareUnavailable>O pacote do Windows não inclui imagens de firmware (pasta bin), então não há o que gravar.</App_FirmwareUnavailable>
+    <App_AutostartFailed>Não foi possível alterar o serviço de usuário do systemd. O systemd está disponível nesta sessão?</App_AutostartFailed>
+    <App_ExportConfigFailed>Não foi possível exportar a configuração</App_ExportConfigFailed>
+    <App_ExportMacroFailed>Não foi possível exportar o macro</App_ExportMacroFailed>
+    <App_MacroNeedsTwoActions>O macro precisa ter pelo menos duas ações.</App_MacroNeedsTwoActions>
+    <App_Option>Opção</App_Option>
+    <App_Function>Função</App_Function>
+    <App_Clear>Limpar</App_Clear>
+  </App>
+</Portuguese>

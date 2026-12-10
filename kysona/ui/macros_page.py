@@ -11,7 +11,7 @@ from .. import bindings, keycodes, storage
 from ..bindings import MacroDefinition
 from ..flashmap import MAX_MACRO_ACTIONS, MAX_MACRO_DELAY_MS, MAX_MACRO_NAME, Action, ActionType, KeyState, KeyType, fit_macro_name
 from .context import AppContext
-from .widgets import confirm, inform
+from .widgets import cancel_label, confirm, inform, ok_label
 
 DEFAULT_DELAY_MS = 50
 MIN_DEFAULT_DELAY_MS = 10
@@ -29,8 +29,8 @@ class _NameDialog(Adw.AlertDialog):
         super().__init__(heading=heading)
         self.entry = Gtk.Entry(text=initial, max_length=MAX_MACRO_NAME, activates_default=True)
         self.set_extra_child(self.entry)
-        self.add_response("cancel", "Cancel")
-        self.add_response("ok", "OK")
+        self.add_response("cancel", cancel_label())
+        self.add_response("ok", ok_label())
         self.set_default_response("ok")
         self.set_response_appearance("ok", Adw.ResponseAppearance.SUGGESTED)
         self.connect("response", lambda _dialog, response: on_accept(self.entry.get_text().strip()) if response == "ok" else None)
@@ -271,7 +271,7 @@ class MacrosPage(Gtk.Paned):
         except GLib.Error:
             return
         except (OSError, TypeError) as error:
-            inform(self, "Could not export the macro", str(error))
+            inform(self, self.context.t("App_ExportMacroFailed", "Could not export the macro"), str(error))
 
     def _set_recording(self, active: bool) -> None:
         t = self.context.t
@@ -352,7 +352,7 @@ class MacrosPage(Gtk.Paned):
 
     def _ask_key(self, on_key) -> None:
         dialog = Adw.AlertDialog(heading=self.context.t("InsertKey", "Please enter a key"), body="…")
-        dialog.add_response("cancel", "Cancel")
+        dialog.add_response("cancel", cancel_label())
         capture = Gtk.EventControllerKey(propagation_phase=Gtk.PropagationPhase.CAPTURE)
 
         def pressed(_controller, _keyval, keycode, _state) -> bool:
@@ -393,8 +393,8 @@ class MacrosPage(Gtk.Paned):
             spins.append(spin)
             box.append(spin)
         dialog.set_extra_child(box)
-        dialog.add_response("cancel", "Cancel")
-        dialog.add_response("ok", "OK")
+        dialog.add_response("cancel", cancel_label())
+        dialog.add_response("ok", ok_label())
 
         def respond(_dialog, response) -> None:
             if response == "ok":
@@ -413,8 +413,8 @@ class MacrosPage(Gtk.Paned):
         spin = Gtk.SpinButton.new_with_range(0, MAX_MACRO_DELAY_MS, 1)
         spin.set_value(self.draft[index].delay_ms)
         dialog.set_extra_child(spin)
-        dialog.add_response("cancel", "Cancel")
-        dialog.add_response("ok", "OK")
+        dialog.add_response("cancel", cancel_label())
+        dialog.add_response("ok", ok_label())
 
         def respond(_dialog, response) -> None:
             if response == "ok":

@@ -3,7 +3,7 @@ import unittest
 from kysona import bindings, dpi, flashmap, keycodes, protocol
 from kysona.devices import load_catalog, report_rate_options
 from kysona.flashmap import Action, ActionType, KeyState, KeyType
-from kysona.i18n import available_languages, load_language
+from kysona.i18n import available_languages, language_for_locale, load_language
 from kysona.protocol import Command, Packet
 
 # Frames captured from a real KYSONA M600 receiver.
@@ -111,6 +111,32 @@ class DpiTest(unittest.TestCase):
 
 
 class CatalogTest(unittest.TestCase):
+    def test_portuguese_covers_every_english_text(self):
+        english, portuguese = load_language("0-English.xml"), load_language("3-Português (Brasil).xml")
+        self.assertEqual(portuguese.display_name, "Português (Brasil)")
+        self.assertEqual(set(portuguese.texts), set(english.texts))
+        self.assertEqual(
+            {name: [value for value, _ in items] for name, items in portuguese.combo_boxes.items()},
+            {name: [value for value, _ in items] for name, items in english.combo_boxes.items()},
+        )
+        self.assertEqual(
+            [(e.type, e.value, e.has_submenu) for e in portuguese.key_functions],
+            [(e.type, e.value, e.has_submenu) for e in english.key_functions],
+        )
+        self.assertEqual(
+            {kind: [(e.type, e.value) for e in entries] for kind, entries in portuguese.sub_key_functions.items()},
+            {kind: [(e.type, e.value) for e in entries] for kind, entries in english.sub_key_functions.items()},
+        )
+        self.assertEqual(portuguese.debounce_times, english.debounce_times)
+        self.assertEqual(portuguese.text("App_TabSettings"), "Configurações")
+
+    def test_language_follows_system_locale(self):
+        self.assertEqual(language_for_locale("pt_BR.UTF-8"), "3-Português (Brasil).xml")
+        self.assertEqual(language_for_locale("pt_PT"), "3-Português (Brasil).xml")
+        self.assertEqual(language_for_locale("ko_KR.UTF-8"), "1-한국어.xml")
+        self.assertEqual(language_for_locale("en_US.UTF-8"), "0-English.xml")
+        self.assertEqual(language_for_locale(None), "0-English.xml")
+
     def test_m600_profile(self):
         catalog = load_catalog()
         self.assertEqual(catalog.vendor_id, 0x3554)

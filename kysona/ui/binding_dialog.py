@@ -49,7 +49,7 @@ class BindingDialog(Adw.Dialog):
         self.set_child(toolbar)
 
         group = Adw.PreferencesGroup()
-        self.function_row = Adw.ComboRow(title=context.t("label_KeyList", "Function"), model=Gtk.StringList.new([e.name for e in self.entries]))
+        self.function_row = Adw.ComboRow(title=context.t("App_Function", "Function"), model=Gtk.StringList.new([e.name for e in self.entries]))
         self.function_row.connect("notify::selected", lambda *_args: self._show_details())
         group.add(self.function_row)
         page.add(group)
@@ -64,14 +64,14 @@ class BindingDialog(Adw.Dialog):
 
     def _build_detail_rows(self) -> None:
         t = self.context.t
-        self.sub_row = Adw.ComboRow(title=t("label_KeyList", "Option"))
+        self.sub_row = Adw.ComboRow(title=t("App_Option", "Option"))
         self.fire_interval = Adw.SpinRow.new_with_range(*bindings.FIRE_INTERVAL_RANGE, 1)
         self.fire_interval.set_title(t("FireKeyInterval", "Interval (10-255)"))
         self.fire_times = Adw.SpinRow.new_with_range(*bindings.FIRE_TIMES_RANGE, 1)
         self.fire_times.set_title(t("FireKeyTimes", "Times (0-3)"))
         self.fire_times.set_subtitle(t("FireKeyTips", ""))
         self.combo_row = Adw.ActionRow(title=t("InputComboKey", "Please enter keystroke"), subtitle="—")
-        clear = Gtk.Button(icon_name="edit-clear-symbolic", valign=Gtk.Align.CENTER, tooltip_text="Clear")
+        clear = Gtk.Button(icon_name="edit-clear-symbolic", valign=Gtk.Align.CENTER, tooltip_text=t("App_Clear", "Clear"))
         clear.connect("clicked", lambda _button: self._set_combo([]))
         self.combo_row.add_suffix(clear)
         self.macro_row = Adw.ComboRow(title=t("label_MacroList", "Macros List"))
@@ -207,7 +207,7 @@ class BindingDialog(Adw.Dialog):
                 return False
             macro = self.context.macros[self.macro_row.get_selected()]
             if len(macro.actions) < 2:
-                inform(self, t("SelectMacro", "Please select a macro"), "The macro needs at least two actions.")
+                inform(self, t("SelectMacro", "Please select a macro"), t("App_MacroNeedsTwoActions", "The macro needs at least two actions."))
                 return False
             bindings.assign_macro(flash, index, bindings.MacroDefinition(macro.name, macro.actions, self._cycle_value()))
         elif entry.has_submenu:

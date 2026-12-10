@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import locale
 import sys
 
 import gi
@@ -14,7 +15,7 @@ from gi.repository import Adw, GLib  # noqa: E402
 from .controller import ControllerListener, DeviceStatus, MouseController  # noqa: E402
 from .devices import load_catalog  # noqa: E402
 from .flashmap import FlashMap  # noqa: E402
-from .i18n import available_languages, load_language  # noqa: E402
+from .i18n import available_languages, language_for_locale, load_language  # noqa: E402
 from .storage import load_preferences, save_preferences, set_autostart  # noqa: E402
 from .ui.context import AppContext  # noqa: E402
 from .ui.window import MainWindow  # noqa: E402
@@ -60,8 +61,9 @@ class KysonaApplication(Adw.Application):
         Adw.Application.do_shutdown(self)
 
     def _language_file(self) -> str:
-        languages = available_languages()
-        return self.preferences.language_file if self.preferences.language_file in languages else languages[0]
+        if self.preferences.language_file in available_languages():
+            return self.preferences.language_file
+        return language_for_locale(locale.getlocale()[0])
 
     def _build_window(self) -> None:
         previous = self.context
